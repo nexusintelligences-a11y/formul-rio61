@@ -1,0 +1,68 @@
+{
+  "_comment": "Este arquivo contém dados iniciais para configuração automática após fresh import do GitHub",
+  "_instructions": "Execute: node server_form/scripts/init-from-seed.js para aplicar essas configurações",
+  
+  "whatsapp_labels": [
+    {
+      "nome": "Formulário não enviado",
+      "cor": "hsl(210, 40%, 50%)",
+      "formStatus": "not_sent",
+      "qualificationStatus": null,
+      "ordem": 1,
+      "ativo": true,
+      "description": "Lead sem formulário enviado ainda"
+    },
+    {
+      "nome": "Formulário incompleto",
+      "cor": "hsl(39, 100%, 50%)",
+      "formStatus": "incomplete",
+      "qualificationStatus": null,
+      "ordem": 2,
+      "ativo": true,
+      "description": "Formulário iniciado mas não concluído"
+    },
+    {
+      "nome": "Formulário aprovado",
+      "cor": "hsl(142, 71%, 45%)",
+      "formStatus": "completed",
+      "qualificationStatus": "approved",
+      "ordem": 3,
+      "ativo": true,
+      "description": "Formulário concluído e aprovado"
+    },
+    {
+      "nome": "Formulário reprovado",
+      "cor": "hsl(0, 84%, 60%)",
+      "formStatus": "completed",
+      "qualificationStatus": "rejected",
+      "ordem": 4,
+      "ativo": true,
+      "description": "Formulário concluído mas não qualificado"
+    }
+  ],
+
+  "setup_instructions": {
+    "after_fresh_import": [
+      "1. Execute: npm install --legacy-peer-deps",
+      "2. Execute: npm run db:push",
+      "3. Execute: node server_form/scripts/init-from-seed.js (inicializa etiquetas)",
+      "4. Execute: npm run dev",
+      "5. (Opcional) Configure SUPABASE_URL e SUPABASE_ANON_KEY em Secrets",
+      "6. (Opcional) Execute: curl -X POST http://localhost:5000/api/leads/sync-from-supabase"
+    ],
+    
+    "performance_improvements": {
+      "batch_endpoint": "/api/leads/status/batch aceita array de telefones",
+      "lead_context": "LeadStatusProvider gerencia cache e batch requests automaticamente",
+      "auto_refresh": "Status atualizam automaticamente a cada 10 segundos via batch",
+      "expected_improvement": "De 5 minutos para ~2-3 segundos para carregar 50 conversas"
+    }
+  },
+
+  "troubleshooting": {
+    "labels_slow_to_load": "O novo sistema de batch deve resolver isso. Se ainda estiver lento, verifique os logs do servidor",
+    "no_form_data": "Execute a sincronização do Supabase: curl -X POST http://localhost:5000/api/leads/sync-from-supabase",
+    "fresh_import_setup": "Leia SETUP_POS_IMPORTACAO.md e siga os passos do fresh import",
+    "labels_not_showing": "Reinicie o servidor: npm run dev"
+  }
+}
